@@ -24,9 +24,10 @@ export function Header() {
     <>
       <div className="bg-ink text-paper/80">
         <div className="wrap label flex items-center justify-between gap-4 py-2">
-          <span className="flex items-center gap-2">
+          <span className="flex items-center gap-2 whitespace-nowrap">
             <span className="blink inline-block size-1.5 rounded-full bg-smb-bright" />
-            Est. {site.founded} · Karachi · Supplying {site.provinces.length} provinces
+            Est. {site.founded} · Karachi
+            <span className="hidden sm:inline">· Supplying {site.provinces.length} provinces</span>
           </span>
           <span className="hidden gap-6 md:flex">
             <a href={site.phoneHref} className="hover:text-smb-bright">{site.phone}</a>
