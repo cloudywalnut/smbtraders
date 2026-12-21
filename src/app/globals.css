@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f1eee6;
+  --color-paper-2: #e7e3d8;
+  --color-ink: #1d1f1f;
+  --color-char: #313131;
+  --color-smb: #01a459;
+  --color-smb-bright: #19d27a;
+  --color-teal: #0f6269;
+  --color-teal-deep: #0a3f44;
+  --color-rule: #cfc9bb;
+
+  --font-display: var(--font-shoulders);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-plex-mono);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+}
+
+::selection {
+  background: var(--color-smb);
+  color: #fff;
+}
+
+/* ---------- Layout ---------- */
+/* Page-width container used by every section. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ---------- Type utilities ---------- */
+.display {
+  font-family: var(--font-shoulders);
+  font-variation-settings: "opsz" 72;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.wide {
+  font-variation-settings: "wdth" 118;
+}
+/* calmer heading for longer lines: sentence case, semibold, slightly wide */
+.headline {
+  font-family: var(--font-archivo);
+  font-weight: 600;
+  font-variation-settings: "wdth" 108;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
+  text-transform: none;
+  text-wrap: balance;
+}
+.label {
+  font-family: var(--font-plex-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Texture ---------- */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.blueprint {
+  background-color: var(--color-teal-deep);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--color-rule) 31px,
+    var(--color-rule) 32px
+  );
+}
+
+
+/* chevron roof taken from the SMB mark */
+.roof {
+  clip-path: polygon(0 100%, 0 38%, 50% 0, 100% 38%, 100% 100%);
+}
+.notch {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+
+/* ---------- Motion ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink {
+  animation: blink 1.2s steps(2) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .rise,
+  .blink {
+    animation: none !important;
+  }
+}
+
+/* ---------- Article prose ---------- */
+.prose-smb p {
+  margin: 0 0 1.25em;
+  line-height: 1.75;
+  font-size: 1.08rem;
+}
+.prose-smb h2 {
+  font-family: var(--font-archivo);
+  font-variation-settings: "wdth" 108;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  margin: 2em 0 0.6em;
+}
+.prose-smb ul {
+  margin: 0 0 1.4em;
+  padding: 0;
+  list-style: none;
+}
+.prose-smb li {
+  padding: 0.55em 0 0.55em 2em;
+  border-top: 1px solid var(--color-rule);
+  position: relative;
+  line-height: 1.6;
+}
+.prose-smb li::before {
+  content: "▲";
+  position: absolute;
+  left: 0.2em;
+  top: 0.7em;
+  font-size: 0.7em;
+  color: var(--color-smb);
+}
+.prose-smb blockquote {
+  border-left: 6px solid var(--color-smb);
+  padding: 0.4em 0 0.4em 1.2em;
+  margin: 2em 0;
+  font-family: var(--font-archivo);
+  font-variation-settings: "wdth" 104;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
