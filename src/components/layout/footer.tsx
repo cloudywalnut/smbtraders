@@ -71,10 +71,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="relative mt-24 select-none">
+        <div className="@container relative mt-24 select-none">
           <p
             aria-hidden
-            className="display pointer-events-none whitespace-nowrap text-center text-[25vw] font-black leading-[0.75] text-paper/[0.06] md:text-[21vw]"
+            className="display pointer-events-none whitespace-nowrap text-center text-[length:20cqw] font-black leading-[0.75] text-paper/[0.06]"
           >
             SMB TRADERS
           </p>
@@ -83,7 +83,7 @@ export function Footer() {
             alt=""
             width={120}
             height={101}
-            className="absolute left-1/2 top-1/2 w-20 -translate-x-1/2 -translate-y-1/2 brightness-0 invert md:w-28"
+            className="absolute left-1/2 top-1/2 w-[clamp(2.5rem,8cqw,7rem)] -translate-x-1/2 -translate-y-1/2 brightness-0 invert"
           />
         </div>
 
