@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   },
   description:
     "Karachi's trusted general order supplier since 2007. GI, MS and SS pipe, valves, flanges and fittings, steel sheet, paints, cables, welding and safety supplies, quoted line by line and delivered across Pakistan.",
-  icons: { icon: "/brand/smb-logo.png" },
   openGraph: {
     siteName: "SMB Traders",
     type: "website",
